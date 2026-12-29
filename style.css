@@ -21,17 +21,17 @@ h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.25;flex:1 1 10
 .meta{font-weight:500;align-self:start}
 .how{margin-top:26px;font-size:1.05rem;max-width:60ch}
 #watch{max-width:1100px;margin:auto;padding:0 0 32px}
-#stage{position:relative;background:#101820;aspect-ratio:16/9;width:100%;max-height:78vh;overflow:hidden}
+#stage{position:relative;background:#101820;aspect-ratio:16/9;width:100%;max-height:78vh;overflow:hidden;container-type:size}
 #frame,#frame iframe,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
 #stage:fullscreen{max-height:none;width:100vw;height:100vh}
-#rest,#done{position:absolute;inset:0;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,1.2vh,14px);text-align:center;padding:10px}
-.rest-title{font-size:clamp(1.3rem,4vw,2.6rem);font-weight:800;line-height:1.3}
-.clock{position:relative;width:min(34vw,28vh,220px);aspect-ratio:1}
+#rest,#done{position:absolute;inset:0;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,2cqh,14px);text-align:center;padding:10px}
+.rest-title{font-size:clamp(1.1rem,9cqh,2.6rem);font-weight:800;line-height:1.3}
+.clock{position:relative;width:min(38cqh,220px);aspect-ratio:1}
 .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
 .clock circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:9}
 #ring{stroke:#fff;stroke-dasharray:100;stroke-linecap:round}
-#count{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.6rem,6vw,4rem);font-weight:800;font-variant-numeric:tabular-nums}
-#tip,#upnext{font-size:clamp(1rem,2.4vw,1.5rem);font-weight:500;line-height:1.4}
+#count{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.4rem,14cqh,4rem);font-weight:800;font-variant-numeric:tabular-nums}
+#tip,#upnext{font-size:clamp(.95rem,5cqh,1.5rem);font-weight:500;line-height:1.35}
 #upnext{font-weight:700}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
 .bar button{background:#fff;font-weight:700;padding:10px 16px;border-radius:12px;min-height:48px;flex:1 1 auto}

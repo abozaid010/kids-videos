@@ -1,5 +1,5 @@
 """Build index.html from ../videos.md. Run: python3 build.py"""
-import html, json, pathlib, re
+import hashlib, html, json, pathlib, re
 
 HERE = pathlib.Path(__file__).parent
 SRC = HERE.parent / "videos.md"
@@ -52,6 +52,8 @@ def main():
     page = (HERE / "template.html").read_text("utf-8")
     page = page.replace("{{CARDS}}", "\n".join(cards))
     page = page.replace("{{DATA}}", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    # A new version number makes browsers load the new files at once.
+    page = page.replace("{{V}}", hashlib.sha1((HERE / "app.js").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:8])
     (HERE / "index.html").write_text(page, "utf-8")
     print(f"index.html: {len(LISTS)} lists, {total} videos")
 
