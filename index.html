@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff3d1">
+<title>نتعلّم ونشاهد</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▶️</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<main id="home">
+  <header>
+    <h1>ماذا نتعلّم اليوم؟</h1>
+    <button id="start" class="start">▶ شغّل كل القوائم</button>
+    <button id="resume" class="resume" hidden></button>
+  </header>
+  <div class="cards">
+<button class="card" data-list="0" style="--c:#1d7a8c"><span class="icon" aria-hidden="true">🗂️</span><span class="name">التنظيم والمسؤولية</span><span class="meta">١٠ فيديوهات، ١٩ دقيقة</span></button>
+<button class="card" data-list="1" style="--c:#c2541d"><span class="icon" aria-hidden="true">🧩</span><span class="name">الذكاء والتفكير</span><span class="meta">٩ فيديوهات، ٤٩ دقيقة</span></button>
+<button class="card" data-list="2" style="--c:#3f7d2c"><span class="icon" aria-hidden="true">🚸</span><span class="name">المهارات الحياتية</span><span class="meta">٩ فيديوهات، ٢٤ دقيقة</span></button>
+<button class="card" data-list="3" style="--c:#b83a5e"><span class="icon" aria-hidden="true">🤝</span><span class="name">المشاعر والأخلاق</span><span class="meta">٨ فيديوهات، ٢٣ دقيقة</span></button>
+<button class="card" data-list="4" style="--c:#2f5bb0"><span class="icon" aria-hidden="true">✏️</span><span class="name">اللغة العربية</span><span class="meta">٩ فيديوهات، ٤٦ دقيقة</span></button>
+<button class="card" data-list="5" style="--c:#0f7a5a"><span class="icon" aria-hidden="true">🕌</span><span class="name">ركن المسلم</span><span class="meta">١٠ فيديوهات، ٦١ دقيقة</span></button>
+  </div>
+  <p class="how">كل قائمة تعمل وحدها من أول فيديو إلى آخر فيديو، ثم راحة دقيقة، ثم القائمة التالية.</p>
+</main>
+
+<section id="watch" aria-label="المشاهدة">
+  <div id="stage">
+    <div id="frame"><div id="player"></div></div>
+    <div id="rest" role="status" hidden>
+      <p class="rest-title">وقت الراحة</p>
+      <div class="clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100"/></svg><span id="count">٦٠</span></div>
+      <p id="tip"></p>
+      <p id="upnext"></p>
+    </div>
+    <div id="done" hidden>
+      <p class="rest-title">أحسنتِ! انتهت كل القوائم 🌟</p>
+      <button id="again" class="start">العودة إلى القوائم</button>
+    </div>
+  </div>
+  <div class="bar">
+    <button id="back">🏠 القوائم</button>
+    <button id="prev">السابق</button>
+    <button id="toggle" class="main">⏸ إيقاف</button>
+    <button id="next">التالي</button>
+    <button id="full">⛶ ملء الشاشة</button>
+  </div>
+  <p id="msg" role="alert" hidden></p>
+  <div class="now"><h2 id="title"></h2><p id="skill"></p></div>
+  <h3 id="listname"></h3>
+  <ol id="queue"></ol>
+</section>
+<script>window.LISTS = [{"name": "التنظيم والمسؤولية", "icon": "🗂️", "color": "#1d7a8c", "videos": [{"id": "4T3bqr1841o", "t": "الواجب قبل اللعب", "s": "أداء الواجب قبل اللعب", "d": 88}, {"id": "XMPERRU1nyk", "t": "المنبه مش راضي يصحّي", "s": "النوم مبكرًا والاستيقاظ بمسؤولية", "d": 87}, {"id": "mBAeCkMe2Zo", "t": "حاجتي مسؤوليتي", "s": "المحافظة على الأغراض الشخصية", "d": 98}, {"id": "zmGaYQmPhc4", "t": "ماما مش لوحدها", "s": "المساعدة في أعمال البيت", "d": 86}, {"id": "nyt9kiyb42w", "t": "متسيبش الأكل في الطبق", "s": "عدم إهدار الطعام", "d": 82}, {"id": "SLft80mqf_s", "t": "قصة عن النظافة للاطفال بالمصري", "s": "النظافة وترتيب المكان، ثم الصبر والشكر", "d": 183}, {"id": "43o7-gxmj5k", "t": "قصة عن الوفاء بالوعد للاطفال بالمصري", "s": "الوفاء بالوعد والالتزام", "d": 244}, {"id": "EoK8BKeMWCY", "t": "عندك كنزان وأكثرنا يضيّعهما! 💎 تنظيم الوقت للأطفال", "s": "تقسيم اليوم حول الصلوات الخمس", "d": 80}, {"id": "TsZNw-2Is2E", "t": "هل أترك ناقتي وأتوكّل؟ 🐪 التوكّل والتخطيط للأطفال", "s": "التخطيط والتحضير المسبق", "d": 78}, {"id": "F3quh_QitAc", "t": "المصروف مش بيخلص", "s": "تقسيم المصروف والادخار", "d": 104}]}, {"name": "الذكاء والتفكير", "icon": "🧩", "color": "#c2541d", "videos": [{"id": "1vApw0rTQmY", "t": "ألغاز للأطفال مع الحل 🤔 ما أنا؟ 10 ألغاز سهلة", "s": "الاستنتاج من الأوصاف (ألغاز)", "d": 143}, {"id": "rs_8vBUhJuw", "t": "دانة والمعلومة الغريبة", "s": "التفكير النقدي والتحقق من المعلومة", "d": 259}, {"id": "aDdxFwAUcp0", "t": "لعبة الذاكرة", "s": "دقة الملاحظة", "d": 263}, {"id": "rtJPU3TJRAg", "t": "الكواكب للأطفال 🪐 أسماء كواكب المجموعة الشمسية بالترتيب", "s": "الاستنتاج ومعلومات الفضاء", "d": 146}, {"id": "UZjkY1bHk7g", "t": "كيف يتكون المطر؟", "s": "فهم دورة الماء خطوة بخطوة", "d": 200}, {"id": "aRqIh4kOPyk", "t": "رحلات عجيبة للأطفال 🌍 كيف يتكوّن المطر؟ كيف تصنع النحلة العسل؟ ولماذا يتغيّر القمر؟", "s": "فهم السبب والنتيجة في العلوم", "d": 798}, {"id": "qOTz8UgENdg", "t": "سرّ الصندوق القديم 🔐 الحلقة ١: مفتاح النملة", "s": "الملاحظة والتفكير: عالم النمل", "d": 302}, {"id": "X1QY_8A75Xk", "t": "القطة ومفتاح الكنز 🐱🔑 قصص أطفال قبل النوم", "s": "حل المشكلة بالرفق والصبر", "d": 279}, {"id": "VuWuRH3BEMk", "t": "الحسن بن الهيثم (ابن الهيثم)", "s": "المنهج العلمي: اسأل ثم جرّب", "d": 546}]}, {"name": "المهارات الحياتية", "icon": "🚸", "color": "#3f7d2c", "videos": [{"id": "Coik7Ij7-Bc", "t": "قصة عن الطعام الصحي للأطفال مع الأرنب لوكا", "s": "اختيار الطعام الصحي", "d": 123}, {"id": "TH-kPSc0LOw", "t": "الجرس رنّ... هل يفتحوا الباب للغريب؟ 🚪", "s": "عدم فتح الباب للغرباء", "d": 95}, {"id": "dod_AW5ZzAA", "t": "الشارع مش ملعب", "s": "السلامة في الشارع", "d": 81}, {"id": "0rQdfCKzZKo", "t": "الكهربا مش لعبة", "s": "السلامة من الكهرباء", "d": 99}, {"id": "C7tFlWR-szI", "t": "استأذن قبل ما تاخد", "s": "الاستئذان واحترام ممتلكات الآخرين", "d": 76}, {"id": "klaiEEFRmI4", "t": "آداب الكلام للأطفال", "s": "آداب الحوار وعدم المقاطعة", "d": 83}, {"id": "mmU1XeNs5lQ", "t": "آداب الطريق للأطفال", "s": "آداب الطريق", "d": 93}, {"id": "d2jTH5KJNaE", "t": "الكلام اللي على النت", "s": "التحقق من رسائل الإنترنت قبل نشرها", "d": 93}, {"id": "jIHSydulV0Y", "t": "عشر قصص للأطفال عن الشجاعة والإيمان ( )", "s": "الشجاعة والصدق والأمانة في مواقف يومية", "d": 726}]}, {"name": "المشاعر والأخلاق", "icon": "🤝", "color": "#b83a5e", "videos": [{"id": "frljL6MgfBg", "t": "قصة عن الصبر للاطفال بالمصري", "s": "الصبر ومساعدة الآخرين والاستئذان", "d": 180}, {"id": "AJYojc2eYi0", "t": "الحلوى الأخيرة", "s": "الإيثار ومحبة الخير للآخرين", "d": 192}, {"id": "jQhQe2GtPo4", "t": "الرفق", "s": "الرفق", "d": 194}, {"id": "tyti7Ww2ERs", "t": "أنا مش بكلمك", "s": "الاعتذار والصلح", "d": 80}, {"id": "azAPFIFZYss", "t": "قطة تحت السلم", "s": "الرفق بالحيوان", "d": 78}, {"id": "n2Cj-Jd0NLw", "t": "قصة عن التعاون للأطفال", "s": "التعاون", "d": 229}, {"id": "F_WRFKIvxaA", "t": "القوي الحقيقي", "s": "ضبط النفس عند الغضب", "d": 242}, {"id": "IIN4rmtldvo", "t": "قصة عن السخرية وحفظ اللسان للأطفال", "s": "ترك السخرية والاعتذار", "d": 214}]}, {"name": "اللغة العربية", "icon": "✏️", "color": "#2f5bb0", "videos": [{"id": "ICdj8uHDvjI", "t": "تعليم القراءة في اللغة العربية الدرس الأول", "s": "قراءة كلمات قصيرة بحركة الفتحة", "d": 384}, {"id": "wxVx0kUtIg4", "t": "المدود بأسهل طريقة ( افهم وظيفة المد)", "s": "حروف المد الثلاثة", "d": 102}, {"id": "FgPvptDNHO8", "t": "تنوين الفتح للأطفال - الصف الأول", "s": "تنوين الفتح", "d": 285}, {"id": "QZfhgnB_Ack", "t": "المفرد والمثنى في اللغة العربية", "s": "المفرد والمثنى", "d": 165}, {"id": "cgHgYSXNV6g", "t": "قصص قصيرة للأطفال", "s": "فهم المقروء", "d": 226}, {"id": "pTfY13XlOkA", "t": "حوار في السوق باللغة العربية", "s": "المحادثة بالفصحى", "d": 153}, {"id": "jJECwXcw11s", "t": "علامات الترقيم… في مهمة ممتعة!", "s": "علامات الترقيم", "d": 265}, {"id": "lBVZa8jqRls", "t": "التاء المفتوحة والتاء المربوطة 🌹مشاكل التاء المفتوحة والتاء المربوطة والفرق بينهما في الإملاء", "s": "التاء المفتوحة والمربوطة", "d": 627}, {"id": "zWYAw7iYyIE", "t": "ازاي تحسن خطك بسهولة", "s": "كتابة الحروف بخط النسخ", "d": 538}]}, {"name": "ركن المسلم", "icon": "🕌", "color": "#0f7a5a", "videos": [{"id": "HKRRMdl3Ioo", "t": "النية الصالحة", "s": "النية الصالحة", "d": 148}, {"id": "DzwIRzD7da4", "t": "سورة الفاتحة للاطفال- قرآن كريم بالتجويد", "s": "تلاوة سورة الفاتحة وحفظها", "d": 404}, {"id": "NQ1ZI1f7ZK4", "t": "تعليم الوضوء للأطفال خطوة بخطوة 💧", "s": "خطوات الوضوء", "d": 340}, {"id": "41DwW52RWk8", "t": "تعليم الصلاة للأطفال خطوة بخطوة", "s": "خطوات الصلاة", "d": 456}, {"id": "aMI9am-_xtk", "t": "آداب المسجد والصدق والأمانة", "s": "آداب المسجد والصدق والأمانة والشكر والجار والضيف", "d": 629}, {"id": "GsCOkpunUII", "t": "قصة سيدنا آدم للأطفال كاملة", "s": "قصة آدم عليه السلام: التوبة", "d": 221}, {"id": "lP1Ct45MWUE", "t": "قصة يونس عليه السلام للأطفال", "s": "قصة يونس عليه السلام: الدعاء والتسبيح في الشدة", "d": 258}, {"id": "NI9GYtgwVUc", "t": "قصة أصحاب الفيل للأطفال", "s": "قصة أصحاب الفيل: الله يحمي بيته", "d": 246}, {"id": "wjsp-Cltlt0", "t": "علّمني النبيّ ﷺ", "s": "عشرة آداب نبوية بتحديات أسبوعية", "d": 802}, {"id": "QA1kkoatBS0", "t": "الأربعون نووية للأطفال: الحديث الثاني مراتب الدين", "s": "مراتب الدين: الإسلام والإيمان والإحسان", "d": 184}]}];</script>
+<script src="app.js"></script>
+</body>
+</html>

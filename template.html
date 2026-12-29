@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff3d1">
+<title>نتعلّم ونشاهد</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▶️</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<main id="home">
+  <header>
+    <h1>ماذا نتعلّم اليوم؟</h1>
+    <button id="start" class="start">▶ شغّل كل القوائم</button>
+    <button id="resume" class="resume" hidden></button>
+  </header>
+  <div class="cards">
+{{CARDS}}
+  </div>
+  <p class="how">كل قائمة تعمل وحدها من أول فيديو إلى آخر فيديو، ثم راحة دقيقة، ثم القائمة التالية.</p>
+</main>
+
+<section id="watch" aria-label="المشاهدة">
+  <div id="stage">
+    <div id="frame"><div id="player"></div></div>
+    <div id="rest" role="status" hidden>
+      <p class="rest-title">وقت الراحة</p>
+      <div class="clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54" pathLength="100"/></svg><span id="count">٦٠</span></div>
+      <p id="tip"></p>
+      <p id="upnext"></p>
+    </div>
+    <div id="done" hidden>
+      <p class="rest-title">أحسنتِ! انتهت كل القوائم 🌟</p>
+      <button id="again" class="start">العودة إلى القوائم</button>
+    </div>
+  </div>
+  <div class="bar">
+    <button id="back">🏠 القوائم</button>
+    <button id="prev">السابق</button>
+    <button id="toggle" class="main">⏸ إيقاف</button>
+    <button id="next">التالي</button>
+    <button id="full">⛶ ملء الشاشة</button>
+  </div>
+  <p id="msg" role="alert" hidden></p>
+  <div class="now"><h2 id="title"></h2><p id="skill"></p></div>
+  <h3 id="listname"></h3>
+  <ol id="queue"></ol>
+</section>
+<script>window.LISTS = {{DATA}};</script>
+<script src="app.js"></script>
+</body>
+</html>
