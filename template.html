@@ -6,10 +6,15 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fff3d1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نتعلّم ونشاهد">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>نتعلّم ونشاهد</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▶️</text></svg>">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<script src="device.js?v={{V}}"></script>
 <link rel="stylesheet" href="style.css?v={{V}}">
 </head>
 <body class="home">
@@ -23,6 +28,8 @@
 {{CARDS}}
   </div>
   <p class="how">كل قائمة تعمل وحدها من أول فيديو إلى آخر فيديو، ثم راحة دقيقة، ثم القائمة التالية.</p>
+  <p class="how tv-only">بجهاز التحكم: الأسهم للتنقّل، وزر OK للاختيار، وزر الرجوع للعودة.</p>
+  <button id="switch" class="switch"></button>
 </main>
 
 <section id="watch" aria-label="المشاهدة">

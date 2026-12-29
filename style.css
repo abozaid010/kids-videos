@@ -6,7 +6,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 button:focus-visible{outline:4px solid #23303b;outline-offset:3px}
 /* The player stays rendered while the home page shows, so the first tap can start it. */
 #home{position:relative;z-index:1;background:var(--paper);min-height:100vh;max-width:1100px;margin:auto;padding:clamp(20px,4vw,48px) 16px}
-body.home #watch{position:fixed;inset:0;visibility:hidden;overflow:hidden}
+body.home #watch{position:fixed;top:0;left:0;width:100%;height:100%;visibility:hidden;overflow:hidden}
 body.watching #home{display:none}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:28px}
 h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.25;flex:1 1 100%}
@@ -22,15 +22,15 @@ h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.25;flex:1 1 10
 .how{margin-top:26px;font-size:1.05rem;max-width:60ch}
 #watch{max-width:1100px;margin:auto;padding:0 0 32px}
 #stage{position:relative;background:#101820;aspect-ratio:16/9;width:100%;max-height:78vh;overflow:hidden;container-type:size}
-#frame,#frame iframe,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
+#frame,#frame iframe,#player{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 #stage:fullscreen{max-height:none;width:100vw;height:100vh}
-#rest,#done{position:absolute;inset:0;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,2cqh,14px);text-align:center;padding:10px}
+#rest,#done{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,2cqh,14px);text-align:center;padding:10px}
 .rest-title{font-size:clamp(1.1rem,9cqh,2.6rem);font-weight:800;line-height:1.3}
 .clock{position:relative;width:min(38cqh,220px);aspect-ratio:1}
 .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
 .clock circle{fill:none;stroke:rgba(255,255,255,.28);stroke-width:9}
 #ring{stroke:#fff;stroke-dasharray:100;stroke-linecap:round}
-#count{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(1.4rem,14cqh,4rem);font-weight:800;font-variant-numeric:tabular-nums}
+#count{position:absolute;top:0;left:0;width:100%;height:100%;display:grid;place-items:center;font-size:clamp(1.4rem,14cqh,4rem);font-weight:800;font-variant-numeric:tabular-nums}
 #tip,#upnext{font-size:clamp(.95rem,5cqh,1.5rem);font-weight:500;line-height:1.35}
 #upnext{font-weight:700}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
@@ -46,3 +46,51 @@ h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.25;flex:1 1 10
 #queue img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#ddd;flex:none}
 #queue [aria-current]{background:var(--c);color:#fff;font-weight:700}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+.tv-only{display:none}
+.switch{background:none;text-decoration:underline;padding:12px 0;min-height:44px;opacity:.75}
+
+/* TV. Sizes follow the screen, and nothing here needs a browser newer than 2016 (flex and margins, no grid). */
+.tv{font-size:1.35vw}
+.tv body{overflow-x:hidden}
+.tv .tv-only{display:block}
+.tv .cards,.tv .card,.tv .bar,.tv #queue,.tv header{gap:0}
+.tv #home{max-width:none;min-height:100vh;padding:4vh 5vw}
+.tv header{margin-bottom:2vh}
+.tv h1{font-size:3rem;margin-bottom:1vh}
+.tv .start,.tv .resume{font-size:1.5rem;padding:.7rem 1.8rem;border-radius:1rem;margin-left:1.2rem}
+.tv .cards{display:flex;flex-wrap:wrap;margin:0 -.8vw}
+.tv .card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:28.4vw;height:25vh;margin:.8vw;padding:0 2vw;border-radius:1.5rem}
+.tv .icon{font-size:3.2rem;line-height:1.2}
+.tv .name{font-size:2rem;align-self:flex-start}
+.tv .meta{font-size:1.2rem}
+.tv .how{margin-top:1vh;font-size:1.1rem;max-width:none}
+.tv .switch{font-size:1rem;padding:.3rem .6rem}
+.tv button{transition:transform .12s}
+.tv button:focus{outline:.4vw solid #23303b;outline-offset:.35vw;transform:scale(1.04)}
+.tv body.watching{background:#101820;color:#fff}
+.tv #watch{max-width:none;padding:0 0 6vh}
+.tv #stage{height:78vh;max-height:none;aspect-ratio:auto;width:100%}
+.tv body.big #stage{height:100vh}
+.tv body.big .bar,.tv body.big .now,.tv body.big #msg,.tv body.big #listname,.tv body.big #queue{display:none}
+.tv #watch{display:flex;flex-direction:column}
+.tv .now{order:1;padding:1vh 5vw 0}
+.tv .now h2{font-size:1.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv #skill{display:none}
+.tv #msg{order:2;margin:.5vh 5vw;font-size:1.2rem;background:#ffd23f;color:#23303b}
+.tv .bar{order:3;padding:1vh 4.4vw;flex-wrap:nowrap}
+.tv .bar button{color:#23303b;font-size:1.35rem;padding:.5rem .8rem;margin:0 .6vw;border-radius:.8rem}
+.tv .bar .main{color:#fff}
+.tv #listname{order:4;color:#fff;font-size:1.6rem;padding:1vh 5vw}
+.tv #queue{order:5;display:flex;flex-wrap:wrap;padding:0 4.4vw}
+.tv #queue li{width:33.33%;padding:.6vw}
+.tv #queue button{color:#23303b;font-size:1.15rem;padding:.6rem;height:13vh;overflow:hidden}
+.tv #queue img{width:9vw;height:5.06vw;margin-left:.8rem}
+.tv #queue [aria-current]{color:#fff}
+.tv #watch button:focus{outline-color:#ffd23f}
+.tv #rest p,.tv #done p{margin:1vh 0}
+.tv .rest-title{font-size:7vh}
+.tv .clock{width:30vh;height:30vh}
+.tv #count{display:flex;align-items:center;justify-content:center;font-size:11vh}
+.tv #tip,.tv #upnext{font-size:4vh}
+.tv body.watching .start{background:#fff;color:#23303b}
+@media (prefers-reduced-motion:reduce){.tv button{transition:none}}

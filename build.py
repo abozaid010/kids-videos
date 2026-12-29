@@ -53,7 +53,7 @@ def main():
     page = page.replace("{{CARDS}}", "\n".join(cards))
     page = page.replace("{{DATA}}", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     # A new version number makes browsers load the new files at once.
-    page = page.replace("{{V}}", hashlib.sha1((HERE / "app.js").read_bytes() + (HERE / "style.css").read_bytes()).hexdigest()[:8])
+    page = page.replace("{{V}}", hashlib.sha1(b"".join((HERE / f).read_bytes() for f in ("app.js", "device.js", "style.css"))).hexdigest()[:8])
     (HERE / "index.html").write_text(page, "utf-8")
     print(f"index.html: {len(LISTS)} lists, {total} videos")
 
