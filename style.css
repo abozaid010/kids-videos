@@ -103,6 +103,13 @@ body.parent{background:#f4f5f2}
 .vids div{flex:1;line-height:1.4}
 .vids small{display:block;opacity:.8}
 
+#quiz{padding-top:9vh}
+.q-pic{margin-top:2vh}
+@media (max-width:480px){
+  .ages span{flex:1 1 100%}
+  .q-options button{flex:1 1 120px;min-width:120px;min-height:110px}
+}
+
 .tv-only{display:none}
 .switch{background:none;text-decoration:underline;padding:12px 0;min-height:44px;opacity:.75}
 
@@ -124,6 +131,7 @@ body.parent{background:#f4f5f2}
 .tv .foot button{margin:0 0 0 2rem}
 .tv #limit h2{font-size:3rem}.tv #limit p{font-size:1.6rem}.tv #limit .moon{font-size:6rem}
 .tv .q-text{font-size:2.8rem;margin:4vh 0 2vh}
+.tv #quiz{padding-top:7vh}
 .tv .q-time{height:1.4vh}
 .tv .q-pic{font-size:4rem;max-width:none}
 .tv .q-options{margin-top:4vh}
