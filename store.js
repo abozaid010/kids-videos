@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PREVIEW = /\/preview\//.test(location.pathname), KEY = PREVIEW ? 'kids-tv-preview' : 'kids-tv', OLD = 'watch-position';
-  var MAX_HISTORY = 500, MAX_DAYS = 60, MAX_RESULTS = 200;
+  var MAX_HISTORY = 500, MAX_DAYS = 60, MAX_RESULTS = 200, SHOWN_SECONDS = 10;
 
   function empty() {
     return {
@@ -56,13 +56,15 @@
     today: function () { return data.days[day()] || 0; },
 
     isSeen: function (id) { return data.seen.hasOwnProperty(id); },
+    // Watched to the end, or at least 10 seconds of it: autoplay does not bring it back in this cycle.
+    isShown: function (id) { return data.seen.hasOwnProperty(id) || (data.progress[id] || [])[1] >= SHOWN_SECONDS; },
     markSeen: function (id) { data.seen[id] = data.cycle; delete data.skipped[id]; },
     markSkipped: function (id) {  // goes behind the other unseen videos of its category
       var n = 0; Object.keys(data.skipped).forEach(function (k) { n = Math.max(n, data.skipped[k]); });
       data.skipped[id] = n + 1;
     },
     newCycle: function (ids) {
-      ids.forEach(function (id) { delete data.seen[id]; delete data.skipped[id]; });
+      ids.forEach(function (id) { delete data.seen[id]; delete data.skipped[id]; delete data.progress[id]; });
       data.cycle++;
     },
     log: function (id, start, seconds, done) {
