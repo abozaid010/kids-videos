@@ -52,7 +52,7 @@
   }
   function saved() {  // the video to continue, if this child may still watch it
     var p = S.last && find(S.last.id);
-    return p && groups()[p.l].indexOf(p.v) >= 0 ? p : null;
+    return p && !Store.isSeen(S.last.id) && groups()[p.l].indexOf(p.v) >= 0 ? p : null;
   }
 
   // ---- what was really played ----
@@ -71,6 +71,10 @@
         for (var s = Math.floor(watch.t); s < t; s++) if (!watch.cover[s]) { watch.cover[s] = 1; watch.count++; }
         watch.seconds += dt; Store.addTime(dt);
         S.progress[watch.video.id] = [Math.floor(t), watch.count];
+        if (!watch.shown && Store.isShown(watch.video.id)) {  // from now on autoplay goes on to other videos
+          watch.shown = true; if (ctx === 'smart') S.turn = li;
+          Store.save();
+        }
       }
       if (!watch.done && watch.count >= SEEN_SHARE * (player.duration() || watch.video.d)) { watch.done = true; Store.markSeen(watch.video.id); }
     }
@@ -81,7 +85,7 @@
     if (!ended) track();
     var id = watch.video.id;
     if (ended && !watch.jumped && !watch.done) { watch.done = true; Store.markSeen(id); }
-    if (ended) delete S.progress[id];
+    if (ended && Store.isSeen(id)) delete S.progress[id];
     if (watch.seconds >= 5 || ended) Store.log(id, watch.start, watch.seconds, watch.done);
     watch = null; playing = false; Store.save();
   }
@@ -129,23 +133,23 @@
     drawQueue(); Store.save(); keepFocus();
     if (!player.load(video, at)) {  // the player starts it when it is ready
       message('لحظة… الفيديو يُحمَّل');
-      waitTimer = setTimeout(function () { message('هذا المتصفح لا يشغّل الفيديو. حدّثي المتصفح أو جرّبي جهازًا آخر.'); }, 25000);
+      waitTimer = setTimeout(function () { leaveBig(); message('هذا المتصفح لا يشغّل الفيديو. حدّثي المتصفح أو جرّبي جهازًا آخر.'); }, 25000);
       return;
     }
     waitTimer = setTimeout(function () { if (!played) message('إذا لم يبدأ الفيديو، اضغطي عليه للتشغيل'); }, 8000);
   }
 
-  function choose(l, v) { replay = false; play(l, v); }  // chosen by hand: plays even when already seen
+  function choose(l, v) { replay = false; hideBrowserBars(); play(l, v); openBig(); }  // chosen by hand: plays even when already seen
   function startSmart() {
     ctx = 'smart'; round = 0; trail = []; replay = false;
     var n = choice();
-    if (n) play(n.l, n.v); else note('لا توجد فيديوهات لهذا العمر الآن. اختاري عمرًا آخر.');
+    if (n) { play(n.l, n.v); openBig(); } else note('لا توجد فيديوهات لهذا العمر الآن. اختاري عمرًا آخر.');
   }
   function startList(l) {
     var g = groups()[l], v = Picker.inList(LISTS[l], g, -1, S, broken);
     ctx = 'list'; round = 0; trail = []; replay = v < 0;
     if (replay) v = Picker.inList(LISTS[l], g, -1, S, broken, true);
-    if (v >= 0) play(l, v); else note('لا توجد فيديوهات في هذه القائمة الآن.');
+    if (v >= 0) { play(l, v); openBig(); } else note('لا توجد فيديوهات في هذه القائمة الآن.');
   }
 
   // The next video: {l, v, rest} or {done} or null when nothing can be played.
@@ -175,11 +179,11 @@
     stopTimers();
     var id = LISTS[li].videos[vi].id;
     closeWatch(ended);
-    if (ctx === 'smart') S.turn = li;  // only now, so a refresh comes back to an unfinished video
-    if (!Store.isSeen(id) && !broken[id]) Store.markSkipped(id);
+    if (ctx === 'smart') S.turn = li;
+    if (!Store.isShown(id) && !broken[id]) Store.markSkipped(id);
     round++;
     var n = choice();
-    if (!n) { player.stop(); showPlayer(false); message('الفيديوهات لا تعمل الآن. تأكدي من الإنترنت ثم حاولي مرة أخرى.'); return; }
+    if (!n) { player.stop(); showPlayer(false); leaveBig(); message('الفيديوهات لا تعمل الآن. تأكدي من الإنترنت ثم حاولي مرة أخرى.'); return; }
     if (n.done) return finish();
     S.last = { id: LISTS[n.l].videos[n.v].id, ctx: ctx }; Store.save();
     if (Store.limitLeft() <= 0) return showLimit();
@@ -313,6 +317,10 @@
     big = on; document.body.classList[on ? 'add' : 'remove']('big');
     if (on) { window.scrollTo(0, 0); if (document.activeElement) document.activeElement.blur(); }
   }
+  function openBig() {  // on a TV every video that is chosen opens on the whole screen
+    if (!TV || big || mode !== 'play') return;
+    history.pushState({ big: 1 }, ''); setBig(true);
+  }
   function leaveBig() { if (big) { setBig(false); skipPop = true; history.back(); } }
   function bigNow() { return big && (mode === 'play' || mode === 'break'); }
 
@@ -393,7 +401,7 @@
   function onError() {
     if (mode !== 'play') return;
     clearTimeout(waitTimer); clearTimeout(skipTimer);
-    if (++errors >= 3) { errors = 0; broken = {}; message('الفيديوهات لا تعمل الآن. تأكدي من الإنترنت ثم اختاري فيديو من القائمة.'); return; }
+    if (++errors >= 3) { errors = 0; broken = {}; leaveBig(); message('الفيديوهات لا تعمل الآن. تأكدي من الإنترنت ثم اختاري فيديو من القائمة.'); return; }
     broken[LISTS[li].videos[vi].id] = 1;
     message('هذا الفيديو غير متاح، ننتقل إلى التالي…');
     skipTimer = setTimeout(function () { advance(false); }, 3000);
@@ -410,7 +418,7 @@
   $('resume').onclick = function () {
     var p = saved(), at; if (!p) return;
     at = S.progress[S.last.id]; ctx = S.last.ctx === 'list' ? 'list' : 'smart'; round = 0; trail = []; replay = false;
-    hideBrowserBars(); play(p.l, p.v, at ? at[0] : 0);
+    hideBrowserBars(); play(p.l, p.v, at ? at[0] : 0); openBig();
   };
   $('next').onclick = function () { advance(false); };
   $('prev').onclick = previous;
@@ -420,10 +428,11 @@
   $('back').onclick = $('again').onclick = $('limithome').onclick = function () { history.back(); };  // popstate calls goHome
   window.addEventListener('popstate', function () {
     if (skipPop) { skipPop = false; return; }
-    if (big) { setBig(false); keepFocus(); return; }
+    if (bigNow()) { setBig(false); keepFocus(); return; }
+    if (big) { setBig(false); skipPop = true; history.back(); }  // a quiz or the daily limit: Back goes home at once
     if (mode !== 'home') goHome();
   });
-  if (TV) $('full').onclick = function () { history.pushState({ big: 1 }, ''); setBig(true); };
+  if (TV) $('full').onclick = openBig;
   else if ($('stage').requestFullscreen) $('full').onclick = function () {
     if (document.fullscreenElement) document.exitFullscreen(); else $('stage').requestFullscreen().catch(function () {});
   }; else show('full', false);
@@ -452,7 +461,7 @@
   player = window.makePlayer(LISTS[0].videos[0].id, {
     state: onState, error: onError,
     ready: function () { clearTimeout(waitTimer); message(''); },
-    blocked: function () { if (mode === 'play') message('اضغطي على الفيديو للبدء'); },
+    blocked: function () { if (mode === 'play') { leaveBig(); message(TV ? 'اضغطي زر التشغيل للبدء' : 'اضغطي على الفيديو للبدء'); } },
     offline: function () { message('تعذّر الاتصال. تأكدي من الإنترنت ثم أعيدي فتح الصفحة.'); note('تعذّر الاتصال. تأكدي من الإنترنت ثم أعيدي فتح الصفحة.'); }
   });
   show('testpage', Store.preview);
