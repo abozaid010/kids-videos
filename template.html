@@ -21,15 +21,24 @@
 <main id="home">
   <header>
     <h1>ماذا نتعلّم اليوم؟</h1>
-    <button id="start" class="start">▶ شغّل كل القوائم</button>
+    <div class="ages" role="group" aria-label="العمر">
+      <span>العمر</span>
+      <button class="age" data-age="2-3">٢–٣<small>قريبًا</small></button>
+      <button class="age" data-age="4-5">٤–٥<small>قريبًا</small></button>
+      <button class="age" data-age="6-7">٦–٧<small>قريبًا</small></button>
+      <button class="age" data-age="8-9">٨–٩<small>قريبًا</small></button>
+    </div>
+    <button id="start" class="start">▶ تشغيل ذكي</button>
     <button id="resume" class="resume" hidden></button>
   </header>
   <div class="cards">
 {{CARDS}}
   </div>
-  <p class="how">كل قائمة تعمل وحدها من أول فيديو إلى آخر فيديو، ثم راحة دقيقة، ثم القائمة التالية.</p>
+  <p class="how">التشغيل الذكي يختار فيديو جديدًا من كل قائمة. ويمكنك اختيار قائمة واحدة.</p>
   <p class="how tv-only">بجهاز التحكم: الأسهم للتنقّل، وزر OK للاختيار، وزر الرجوع للعودة.</p>
-  <button id="switch" class="switch"></button>
+  <p id="note" class="note" role="alert" hidden></p>
+  <div class="foot"><button id="parents" class="switch">للوالدين</button><button id="switch" class="switch"></button></div>
+  <p id="testpage" class="how" hidden>نسخة تجريبية</p>
 </main>
 
 <section id="watch" aria-label="المشاهدة">
@@ -41,6 +50,7 @@
       <p id="tip"></p>
       <p id="upnext"></p>
     </div>
+    <div id="paused" hidden><button id="goon" class="start">▶ نكمل المشاهدة</button></div>
     <div id="done" hidden>
       <p class="rest-title">أحسنتِ! انتهت كل القوائم 🌟</p>
       <button id="again" class="start">العودة إلى القوائم</button>
@@ -58,7 +68,24 @@
   <h3 id="listname"></h3>
   <ol id="queue"></ol>
 </section>
+
+<section id="quiz" class="screen" aria-label="سؤال"></section>
+
+<section id="limit" class="screen">
+  <p class="moon" aria-hidden="true">🌙</p>
+  <h2>انتهى وقت المشاهدة اليوم</h2>
+  <p>نراكِ غدًا مع فيديوهات جديدة</p>
+  <div class="row"><button id="limithome" class="start">🏠 القوائم</button><button id="more" class="resume">للوالدين: ١٥ دقيقة أخرى</button></div>
+</section>
+
+<section id="parent" class="screen" aria-label="صفحة الوالدين"></section>
 <script>window.LISTS = {{DATA}};</script>
+<script src="store.js?v={{V}}"></script>
+<script src="picker.js?v={{V}}"></script>
+<script src="player.js?v={{V}}"></script>
+<script src="quiz-bank.js?v={{V}}"></script>
+<script src="quiz.js?v={{V}}"></script>
+<script src="parent.js?v={{V}}"></script>
 <script src="app.js?v={{V}}"></script>
 </body>
 </html>
