@@ -16,23 +16,23 @@
         });
       });
     },
-    // Smart Autoplay: the next category in turn that still has an unseen video.
+    // Smart Autoplay: the next category in turn that still has a video not shown in this cycle.
     smart: function (lists, groups, data, broken) {
       for (var k = 1; k <= lists.length; k++) {
         var l = (data.turn + k + lists.length) % lists.length, best = -1, bestRank = Infinity;
         groups[l].forEach(function (v) {
           var id = lists[l].videos[v].id, rank = data.skipped[id] || 0;
-          if (!data.seen.hasOwnProperty(id) && !broken[id] && rank < bestRank) { best = v; bestRank = rank; }
+          if (!window.Store.isShown(id) && !broken[id] && rank < bestRank) { best = v; bestRank = rank; }
         });
         if (best >= 0) return { l: l, v: best };
       }
       return null;
     },
-    // One list: the next video after position "after", or -1. With "all", seen videos count too.
+    // One list: the next video after position "after", or -1. With "all", videos already shown count too.
     inList: function (list, group, after, data, broken, all) {
       for (var i = 0; i < group.length; i++) {
         var id = list.videos[group[i]].id;
-        if (group[i] > after && !broken[id] && (all || !data.seen.hasOwnProperty(id))) return group[i];
+        if (group[i] > after && !broken[id] && (all || !window.Store.isShown(id))) return group[i];
       }
       return -1;
     },

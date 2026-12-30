@@ -44,6 +44,12 @@
       duration: function () { return (isFile() ? file.duration : ytReady && yt.getDuration ? yt.getDuration() : 0) || 0; }
     };
 
+    // YouTube shows captions when the viewer's account or device had them on. There is no official setting to force them off.
+    function captionsOff() {
+      try { yt.unloadModule('captions'); } catch (e) {}
+      try { yt.setOption('captions', 'track', {}); } catch (e) {}
+    }
+
     window.onYouTubeIframeAPIReady = function () {
       yt = new window.YT.Player('player', {
         width: '100%', height: '100%', videoId: firstId,
@@ -57,8 +63,10 @@
           onStateChange: function (e) {
             if (isFile()) return;
             var S = window.YT.PlayerState;
+            if (e.data === S.PLAYING) captionsOff();
             on.state(e.data === S.PLAYING ? 'playing' : e.data === S.PAUSED ? 'paused' : e.data === S.ENDED ? 'ended' : 'other');
           },
+          onApiChange: captionsOff,  // the captions part of the player has just loaded
           onError: function () { if (!isFile()) on.error(); },
           onAutoplayBlocked: function () { if (!isFile()) on.blocked(); }
         }
