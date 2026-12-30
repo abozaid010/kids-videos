@@ -16,6 +16,10 @@
   function press(b, on) { b.setAttribute('aria-pressed', String(!!on)); }
   function minutes(s) { return ar(Math.round(s / 60)) + ' دقيقة'; }
   function changed() { o.onChange(); }
+  function shortDay(key) { return ar(Number(key.slice(8))) + '/' + ar(Number(key.slice(5, 7))); }  // day/month
+  function hasVideos(age) {
+    return window.Picker.groups(LISTS, age, { hiddenCategories: [], hiddenVideos: [] }).some(function (g) { return g.length; });
+  }
 
   // ---- PIN ----  step: 'new', 'again' or 'ask'
   function drawPin(say) {
@@ -70,10 +74,10 @@
     button(row, '🏠 القوائم', function () { o.onClose(); });
 
     add(b, 'h3', 'وقت المشاهدة');
-    var days = add(b, 'ul', '', 'days'), max = 1, list = [];
+    var days = add(b, 'ul', '', 'days'), max = 1800, list = [];  // the bar is full at half an hour or more
     for (i = 0; i < 7; i++) {
       var d = new Date(Date.now()); d.setDate(d.getDate() - i);
-      var key = Store.day(d.getTime()); list.push([i === 0 ? 'اليوم' : i === 1 ? 'أمس' : ar(key), S.days[key] || 0]); max = Math.max(max, S.days[key] || 0);
+      var key = Store.day(d.getTime()); list.push([i === 0 ? 'اليوم' : i === 1 ? 'أمس' : shortDay(key), S.days[key] || 0]); max = Math.max(max, S.days[key] || 0);
     }
     list.forEach(function (x) {
       var li = add(days, 'li'); add(li, 'span', x[0]); add(li, 'i').style.width = Math.round(x[1] / max * 45) + '%'; add(li, 'b', minutes(x[1]));
@@ -83,7 +87,7 @@
     choices(b, LIMITS, function (m) { return m ? ar(m) + ' دقيقة' : 'بدون حد'; }, P.dailyLimit, function (m) { P.dailyLimit = m; P.extra = null; });
 
     add(b, 'h3', 'العمر');
-    choices(b, AGES, function (a) { return ar(a).replace('-', '–'); }, S.age, function (a) { S.age = a; });
+    choices(b, AGES.filter(hasVideos), function (a) { return ar(a).replace('-', '–'); }, S.age, function (a) { S.age = a; });
 
     add(b, 'h3', 'القوائم المسموحة');
     row = add(b, 'div');
@@ -98,8 +102,8 @@
     add(b, 'p', results.length ? 'ظهر ' + ar(results.length) + ' سؤال، وحُلّ منها ' + ar(right.length) + '، ومن أول محاولة ' + ar(once.length) + '.' : 'لم يظهر أي سؤال بعد.');
     var ql = add(b, 'ul', '', 'vids');
     results.slice(-10).reverse().forEach(function (r) {
-      var li = add(ql, 'li'), t = add(li, 'div', TYPES[r.type] || r.type); add(t, 'small', ar(Store.day(r.at)));
-      add(li, 'b', r.result === 'right' ? '✓ بعد ' + ar(r.tries) + (r.tries === 1 ? ' محاولة' : ' محاولات') : 'انتهى الوقت');
+      var li = add(ql, 'li'), t = add(li, 'div', TYPES[r.type] || r.type); add(t, 'small', shortDay(Store.day(r.at)));
+      add(li, 'b', r.result === 'right' ? '✓ ' + (r.tries === 1 ? 'من أول محاولة' : r.tries === 2 ? 'بعد محاولتين' : 'بعد ' + ar(r.tries) + ' محاولات') : 'انتهى الوقت');
     });
 
     add(b, 'h3', 'الفيديوهات');
